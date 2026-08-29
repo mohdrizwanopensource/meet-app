@@ -1,0 +1,166 @@
+:root {
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Google Meet Dark Palette */
+  --meet-bg: #202124;
+  --meet-bg-alt: #1a1a1c;
+  --meet-surface: #28292c;
+  --meet-surface-tile: #3c4043;
+  --meet-surface-hover: #474a4d;
+  --meet-surface-active: #5f6368;
+  
+  --meet-text-primary: #e8eaed;
+  --meet-text-secondary: #9aa0a6;
+  --meet-text-muted: #5f6368;
+  
+  --meet-blue: #8ab4f8;
+  --meet-blue-hover: #aecbfa;
+  --meet-blue-active: #669df6;
+  --meet-blue-dark: #1a73e8;
+  
+  --meet-red: #ea4335;
+  --meet-red-hover: #f28b82;
+  --meet-red-active: #d93025;
+  
+  --meet-green: #34a853;
+  --meet-yellow: #fbbc04;
+  
+  --meet-border: rgba(255, 255, 255, 0.1);
+  --meet-border-active: #8ab4f8;
+  
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  
+  --bottom-bar-height: 80px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--meet-bg);
+  color: var(--meet-text-primary);
+  font-family: var(--font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-top: env(safe-area-inset-top, 0);
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Typography Utilities */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--meet-text-primary);
+  font-weight: 500;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--meet-text-primary);
+  background-color: var(--meet-surface);
+  border: 1px solid var(--meet-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: var(--meet-blue);
+  box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.25);
+}
+
+input::placeholder {
+  color: var(--meet-text-muted);
+}
+
+/* Animations */
+@keyframes pulseSpeaking {
+  0% {
+    box-shadow: 0 0 0 2px var(--meet-blue);
+  }
+  50% {
+    box-shadow: 0 0 0 4px var(--meet-blue), 0 0 12px rgba(138, 180, 248, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 2px var(--meet-blue);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--meet-surface-hover);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--meet-surface-active);
+}

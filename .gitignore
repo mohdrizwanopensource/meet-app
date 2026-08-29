@@ -1,0 +1,86 @@
+# ====================================
+# OS & IDE Metadata
+# ====================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.sw?
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ====================================
+# Environment & Secret Configurations
+# ====================================
+.env
+.env.*
+!.env.example
+*.local
+
+# ====================================
+# Binaries, Executables & LiveKit Local
+# ====================================
+*.exe
+*.dll
+*.so
+*.dylib
+livekit-server*
+livekit-cli*
+lk*
+caddy_data/
+.caddy/
+
+# ====================================
+# Backend (Rust / Cargo)
+# ====================================
+meet-backend/target/
+**/target/
+**/*.rs.bk
+
+# Cargo profiling / debug artifacts
+*.pdb
+*.profdata
+*.profraw
+
+# ====================================
+# Frontend (Node / pnpm / Svelte / Vite)
+# ====================================
+meet-frontend/node_modules/
+**/node_modules/
+meet-frontend/dist/
+**/dist/
+dist-ssr/
+meet-frontend/.vscode/
+
+# pnpm artifacts
+.pnpm-debug.log*
+.pnpm-store/
+
+# Vite / Svelte compiler artifacts
+.svelte-kit/
+meet-frontend/.vite/
+**/.vite/
+*.tsbuildinfo
+
+# ====================================
+# Logs & Runtime Dumps
+# ====================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ====================================
+# Docker & SFU Local State
+# ====================================
+.docker/
