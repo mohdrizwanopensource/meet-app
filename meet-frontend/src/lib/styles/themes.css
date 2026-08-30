@@ -1,0 +1,863 @@
+/* ==========================================================================
+   MEET APP - BESPOKE HIGH-AESTHETIC THEMES ENGINE
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. BASE / CLASSIC: Google Meet Dark
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='default'] {
+  --theme-bg-main: #202124;
+  --theme-bg-surface: #2d2e30;
+  --theme-bg-surface-elevated: #3c4043;
+  --theme-text-primary: #e8eaed;
+  --theme-text-secondary: #9aa0a6;
+  --theme-text-accent: #8ab4f8;
+  --theme-accent-primary: #00897b;
+  --theme-accent-hover: #00796b;
+  --theme-accent-danger: #ea4335;
+  --theme-border: rgba(255, 255, 255, 0.12);
+  --theme-border-radius: 12px;
+  --theme-tile-radius: 12px;
+  --theme-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --theme-font: 'Inter', system-ui, -apple-system, sans-serif;
+  --theme-card-backdrop: rgba(45, 46, 48, 0.85);
+  --theme-active-speaker-ring: #00ff88;
+  --theme-controls-bg: #202124;
+  --theme-controls-btn-bg: #3c4043;
+  --theme-controls-btn-hover: #4e5257;
+  --theme-controls-btn-text: #ffffff;
+  --theme-avatar-bg: #495057;
+  --theme-avatar-text: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   1. MEMPHIS GROUP 80s (Refined to match Showcase Screenshot #1)
+   Vibrant pastel pink ground, bold squiggles, baby-cyan inputs, lavender button
+   -------------------------------------------------------------------------- */
+[data-theme='memphis'] {
+  --theme-bg-main: #ffaec1;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-surface-elevated: #ffffff;
+  --theme-text-primary: #111111;
+  --theme-text-secondary: #333333;
+  --theme-text-accent: #8b5cf6;
+  --theme-accent-primary: #c4a8ea;
+  --theme-accent-hover: #b493e3;
+  --theme-accent-danger: #ff4757;
+  --theme-border: #111111;
+  --theme-border-radius: 6px;
+  --theme-tile-radius: 16px;
+  --theme-shadow: 8px 8px 0px #111111;
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: #ffffff;
+  --theme-active-speaker-ring: #111111;
+  --theme-controls-bg: #ffffff;
+  --theme-controls-btn-bg: #fff152;
+  --theme-controls-btn-hover: #74e4c2;
+  --theme-controls-btn-text: #111111;
+  --theme-avatar-bg: #74e4c2;
+  --theme-avatar-text: #111111;
+}
+
+[data-theme='memphis'] .meet-app-root {
+  background-color: #ffaec1;
+}
+
+[data-theme='memphis'] .join-card {
+  background: #ffffff !important;
+  border: 3.5px solid #111111 !important;
+  box-shadow: 10px 10px 0px #111111 !important;
+  border-radius: 4px !important;
+  color: #111111 !important;
+}
+
+[data-theme='memphis'] .join-title {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+  letter-spacing: -0.5px;
+}
+
+[data-theme='memphis'] .join-subtitle {
+  color: #444444 !important;
+  font-weight: 500 !important;
+}
+
+[data-theme='memphis'] .input-group input,
+[data-theme='memphis'] .form-group input {
+  background: #d5effc !important;
+  border: 2.5px solid #111111 !important;
+  border-radius: 8px !important;
+  color: #111111 !important;
+  font-weight: 600 !important;
+  padding: 14px 16px !important;
+}
+
+[data-theme='memphis'] .btn-join-primary {
+  background: #c4a8ea !important;
+  color: #111111 !important;
+  border: 2.5px solid #111111 !important;
+  border-radius: 24px !important;
+  box-shadow: 4px 4px 0px #111111 !important;
+  font-weight: 800 !important;
+  font-size: 15px !important;
+  letter-spacing: 0.5px;
+  transition: all 0.15s ease;
+}
+
+[data-theme='memphis'] .btn-join-primary:hover {
+  background: #fff152 !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #111111 !important;
+}
+
+[data-theme='memphis'] .preview-tile-wrapper,
+[data-theme='memphis'] .tile-wrapper {
+  border: 3.5px solid #111111 !important;
+  box-shadow: 8px 8px 0px #111111 !important;
+  border-radius: 16px !important;
+}
+
+[data-theme='memphis'] .tile-wrapper.speaking {
+  outline: 4px solid #fff152 !important;
+  box-shadow: 10px 10px 0px #111111 !important;
+}
+
+[data-theme='memphis'] .controls-bar {
+  background: #ffffff !important;
+  border: 3.5px solid #111111 !important;
+  border-radius: 16px !important;
+  box-shadow: 6px 6px 0px #111111 !important;
+  margin: 0 16px 12px 16px;
+  width: calc(100% - 32px);
+}
+
+[data-theme='memphis'] .control-btn {
+  border: 2px solid #111111 !important;
+  box-shadow: 2px 2px 0px #111111 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. CLAYMORPHISM (Refined to match Showcase Screenshot #2)
+   Soft 3D pillowy cloud cards, pastel depth, marshmallow puffy buttons
+   -------------------------------------------------------------------------- */
+[data-theme='claymorphism'] {
+  --theme-bg-main: #f0f4f9;
+  --theme-bg-surface: #f7faff;
+  --theme-bg-surface-elevated: #e8f0fa;
+  --theme-text-primary: #3d4a5d;
+  --theme-text-secondary: #7a8a9e;
+  --theme-text-accent: #639df0;
+  --theme-accent-primary: #74abf7;
+  --theme-accent-hover: #5d98eb;
+  --theme-accent-danger: #f87171;
+  --theme-border: transparent;
+  --theme-border-radius: 36px;
+  --theme-tile-radius: 32px;
+  --theme-shadow: 16px 20px 40px rgba(160, 185, 218, 0.4), -12px -12px 28px #ffffff;
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: #f7faff;
+  --theme-active-speaker-ring: #74abf7;
+  --theme-controls-bg: #f7faff;
+  --theme-controls-btn-bg: #e8f0fa;
+  --theme-controls-btn-hover: #dbe7f5;
+  --theme-controls-btn-text: #3d4a5d;
+  --theme-avatar-bg: #bae6fd;
+  --theme-avatar-text: #0284c7;
+}
+
+[data-theme='claymorphism'] .meet-app-root {
+  background: linear-gradient(145deg, #edf3fa 0%, #f7faff 100%);
+}
+
+[data-theme='claymorphism'] .join-card {
+  background: #f7faff !important;
+  border: none !important;
+  border-radius: 36px !important;
+  box-shadow: 
+    18px 24px 44px rgba(160, 185, 218, 0.45), 
+    -14px -14px 32px #ffffff,
+    inset 3px 3px 6px rgba(255, 255, 255, 0.9),
+    inset -3px -3px 6px rgba(160, 185, 218, 0.2) !important;
+  color: #3d4a5d !important;
+}
+
+[data-theme='claymorphism'] .input-group input,
+[data-theme='claymorphism'] .form-group input {
+  background: #e6eef8 !important;
+  border: none !important;
+  border-radius: 24px !important;
+  box-shadow: inset 4px 4px 8px rgba(160, 180, 210, 0.4), inset -4px -4px 8px #ffffff !important;
+  color: #3d4a5d !important;
+  font-weight: 500;
+  padding: 14px 20px !important;
+}
+
+[data-theme='claymorphism'] .btn-join-primary {
+  background: linear-gradient(135deg, #74abf7, #5d98eb) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 30px !important;
+  font-weight: 700 !important;
+  box-shadow: 
+    6px 10px 22px rgba(93, 152, 235, 0.45), 
+    inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+    inset -2px -2px 4px rgba(40, 90, 170, 0.3) !important;
+}
+
+[data-theme='claymorphism'] .btn-join-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 12px 26px rgba(93, 152, 235, 0.55) !important;
+}
+
+[data-theme='claymorphism'] .preview-tile-wrapper,
+[data-theme='claymorphism'] .tile-wrapper {
+  border: none !important;
+  border-radius: 32px !important;
+  box-shadow: 
+    16px 22px 40px rgba(160, 185, 218, 0.35), 
+    -12px -12px 28px #ffffff,
+    inset 2px 2px 4px rgba(255, 255, 255, 0.8) !important;
+}
+
+[data-theme='claymorphism'] .tile-wrapper.speaking {
+  outline: 4px solid #74abf7 !important;
+  box-shadow: 0 0 25px rgba(116, 171, 247, 0.6) !important;
+}
+
+[data-theme='claymorphism'] .controls-bar {
+  background: #f7faff !important;
+  border: none !important;
+  border-radius: 36px !important;
+  box-shadow: 12px 16px 36px rgba(160, 185, 218, 0.35), -8px -8px 24px #ffffff !important;
+  margin: 0 20px 14px 20px;
+  width: calc(100% - 40px);
+}
+
+[data-theme='claymorphism'] .control-btn {
+  background: #e8f0fa !important;
+  border: none !important;
+  box-shadow: 4px 6px 12px rgba(160, 185, 218, 0.35), -3px -3px 8px #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. BIOPHILIC GREEN (Refined to match Showcase Screenshot #4)
+   Deep forest canopy, gold leaf botanical borders, warm bronze accents
+   -------------------------------------------------------------------------- */
+[data-theme='biophilic'] {
+  --theme-bg-main: #142217;
+  --theme-bg-surface: #1b2e20;
+  --theme-bg-surface-elevated: #223a29;
+  --theme-text-primary: #f4efe6;
+  --theme-text-secondary: #a3b8a8;
+  --theme-text-accent: #c5a059;
+  --theme-accent-primary: #c5a059;
+  --theme-accent-hover: #b28e47;
+  --theme-accent-danger: #c85a53;
+  --theme-border: rgba(197, 160, 89, 0.4);
+  --theme-border-radius: 18px;
+  --theme-tile-radius: 20px;
+  --theme-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: rgba(27, 46, 32, 0.95);
+  --theme-active-speaker-ring: #c5a059;
+  --theme-controls-bg: #142217;
+  --theme-controls-btn-bg: #223a29;
+  --theme-controls-btn-hover: #2c4c35;
+  --theme-controls-btn-text: #c5a059;
+  --theme-avatar-bg: #223a29;
+  --theme-avatar-text: #c5a059;
+}
+
+[data-theme='biophilic'] .meet-app-root {
+  background-color: #142217;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(197, 160, 89, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(38, 61, 46, 0.4) 0%, transparent 50%);
+}
+
+[data-theme='biophilic'] .join-card {
+  background: rgba(27, 46, 32, 0.92) !important;
+  border: 1.5px solid rgba(197, 160, 89, 0.4) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 22px !important;
+}
+
+[data-theme='biophilic'] .join-title {
+  color: #f4efe6 !important;
+  font-weight: 700;
+}
+
+[data-theme='biophilic'] .join-subtitle {
+  color: #a3b8a8 !important;
+}
+
+[data-theme='biophilic'] .input-group input,
+[data-theme='biophilic'] .form-group input {
+  background: #192d1f !important;
+  border: 1.5px solid rgba(197, 160, 89, 0.35) !important;
+  border-radius: 12px !important;
+  color: #f4efe6 !important;
+}
+
+[data-theme='biophilic'] .btn-join-primary {
+  background: linear-gradient(135deg, #a6804a, #846033) !important;
+  color: #fdfaf4 !important;
+  border: 1px solid #c5a059 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4) !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+[data-theme='biophilic'] .preview-tile-wrapper,
+[data-theme='biophilic'] .tile-wrapper {
+  background-color: #1a2d1e !important;
+  border: 2px solid #c5a059 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(197, 160, 89, 0.08) !important;
+}
+
+[data-theme='biophilic'] .tile-wrapper.speaking {
+  outline: 3px solid #c5a059 !important;
+  box-shadow: 0 0 25px rgba(197, 160, 89, 0.6) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. DIGITAL GARDEN (Refined to match Showcase Screenshot #3)
+   Tranquil sage green, celestial constellations & lotus stamps
+   -------------------------------------------------------------------------- */
+[data-theme='digitalgarden'] {
+  --theme-bg-main: #d9e3d8;
+  --theme-bg-surface: #738b75;
+  --theme-bg-surface-elevated: #5d755f;
+  --theme-text-primary: #1f3123;
+  --theme-text-secondary: #47624c;
+  --theme-text-accent: #2e4b33;
+  --theme-accent-primary: #4a6c4f;
+  --theme-accent-hover: #3b573f;
+  --theme-accent-danger: #d9534f;
+  --theme-border: rgba(74, 108, 79, 0.3);
+  --theme-border-radius: 20px;
+  --theme-tile-radius: 18px;
+  --theme-shadow: 0 8px 24px rgba(45, 70, 48, 0.15);
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: rgba(255, 255, 255, 0.85);
+  --theme-active-speaker-ring: #3b573f;
+  --theme-controls-bg: #d9e3d8;
+  --theme-controls-btn-bg: #ffffff;
+  --theme-controls-btn-hover: #c9d6c8;
+  --theme-controls-btn-text: #1f3123;
+  --theme-avatar-bg: #738b75;
+  --theme-avatar-text: #ffffff;
+}
+
+[data-theme='digitalgarden'] .meet-app-root {
+  background-color: #d9e3d8;
+}
+
+[data-theme='digitalgarden'] .join-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(74, 108, 79, 0.25) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 12px 32px rgba(45, 70, 48, 0.12) !important;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme='digitalgarden'] .btn-join-primary {
+  background: #4a6c4f !important;
+  color: #ffffff !important;
+  border-radius: 20px !important;
+  font-weight: 600;
+}
+
+[data-theme='digitalgarden'] .preview-tile-wrapper,
+[data-theme='digitalgarden'] .tile-wrapper {
+  background-color: #738b75 !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px rgba(45, 70, 48, 0.15) !important;
+}
+
+[data-theme='digitalgarden'] .tile-wrapper.speaking {
+  outline: 3px solid #2e4b33 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. NORDIC MINIMALISM (Refined to match Showcase Screenshot #4)
+   Pure Scandinavian hygge, airy warm white, powder blue & zen serenity
+   -------------------------------------------------------------------------- */
+[data-theme='nordic'] {
+  --theme-bg-main: #fafaf8;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-surface-elevated: #f0f1ee;
+  --theme-text-primary: #1e293b;
+  --theme-text-secondary: #64748b;
+  --theme-text-accent: #3b82f6;
+  --theme-accent-primary: #9cbdf2;
+  --theme-accent-hover: #86aff0;
+  --theme-accent-danger: #ef4444;
+  --theme-border: #e2e8f0;
+  --theme-border-radius: 20px;
+  --theme-tile-radius: 24px;
+  --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: #ffffff;
+  --theme-active-speaker-ring: #3b82f6;
+  --theme-controls-bg: #ffffff;
+  --theme-controls-btn-bg: #f1f5f9;
+  --theme-controls-btn-hover: #e2e8f0;
+  --theme-controls-btn-text: #1e293b;
+  --theme-avatar-bg: #e2e8f0;
+  --theme-avatar-text: #1e293b;
+}
+
+[data-theme='nordic'] .meet-app-root {
+  background-color: #fafaf8;
+}
+
+[data-theme='nordic'] .join-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04) !important;
+  border-radius: 24px !important;
+}
+
+[data-theme='nordic'] .input-group input,
+[data-theme='nordic'] .form-group input {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  color: #1e293b !important;
+}
+
+[data-theme='nordic'] .btn-join-primary {
+  background: #9cbdf2 !important;
+  color: #1e293b !important;
+  border-radius: 24px !important;
+  font-weight: 600;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(156, 189, 242, 0.35) !important;
+}
+[data-theme='nordic'] .btn-join-primary:hover {
+  background: #86aff0 !important;
+}
+
+[data-theme='nordic'] .preview-tile-wrapper,
+[data-theme='nordic'] .tile-wrapper {
+  border-radius: 24px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme='nordic'] .tile-wrapper.speaking {
+  outline: 3px solid #3b82f6 !important;
+}
+
+[data-theme='nordic'] .controls-bar {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 28px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04) !important;
+  margin: 0 24px 14px 24px;
+  width: calc(100% - 48px);
+}
+
+/* --------------------------------------------------------------------------
+   6. BAUHAUS MINIMALISM
+   Mondrian primary blocks, stark 5px black framing & cream canvas
+   -------------------------------------------------------------------------- */
+[data-theme='bauhaus'] {
+  --theme-bg-main: #f5f2eb;
+  --theme-bg-surface: #ffffff;
+  --theme-bg-surface-elevated: #f4bf23;
+  --theme-text-primary: #111111;
+  --theme-text-secondary: #333333;
+  --theme-text-accent: #00458b;
+  --theme-accent-primary: #e31c25;
+  --theme-accent-hover: #c4141c;
+  --theme-accent-danger: #e31c25;
+  --theme-border: #111111;
+  --theme-border-radius: 0px;
+  --theme-tile-radius: 0px;
+  --theme-shadow: 6px 6px 0px #111111;
+  --theme-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --theme-card-backdrop: #ffffff;
+  --theme-active-speaker-ring: #e31c25;
+  --theme-controls-bg: #ffffff;
+  --theme-controls-btn-bg: #f5f2eb;
+  --theme-controls-btn-hover: #f4bf23;
+  --theme-controls-btn-text: #111111;
+  --theme-avatar-bg: #00458b;
+  --theme-avatar-text: #ffffff;
+}
+
+[data-theme='bauhaus'] .meet-app-root {
+  background-color: #f5f2eb;
+  background-image: 
+    linear-gradient(#111111 4px, transparent 4px),
+    linear-gradient(90deg, #111111 4px, transparent 4px);
+  background-size: 240px 240px;
+  background-position: -2px -2px;
+}
+
+[data-theme='bauhaus'] .join-card,
+[data-theme='bauhaus'] .preview-tile-wrapper,
+[data-theme='bauhaus'] .tile-wrapper,
+[data-theme='bauhaus'] .controls-bar,
+[data-theme='bauhaus'] .side-panel {
+  border: 4.5px solid #111111 !important;
+  box-shadow: 8px 8px 0px #111111 !important;
+  border-radius: 0px !important;
+}
+
+[data-theme='bauhaus'] .btn-join-primary {
+  background: #00458b !important;
+  color: #ffffff !important;
+  border: 3.5px solid #111111 !important;
+  border-radius: 0px !important;
+  box-shadow: 5px 5px 0px #111111 !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+[data-theme='bauhaus'] .btn-join-primary:hover {
+  background: #e31c25 !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #111111 !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. UKIYO-E WOODBLOCK PRINT
+   Japanese woodblock Great Wave, aged washi parchment, indigo & vermilion
+   -------------------------------------------------------------------------- */
+[data-theme='ukiyoe'] {
+  --theme-bg-main: #f0e8d5;
+  --theme-bg-surface: #f7f3e8;
+  --theme-bg-surface-elevated: #e6dcbe;
+  --theme-text-primary: #1a2b4c;
+  --theme-text-secondary: #53647c;
+  --theme-text-accent: #d64028;
+  --theme-accent-primary: #1d4670;
+  --theme-accent-hover: #133353;
+  --theme-accent-danger: #d64028;
+  --theme-border: #8b7355;
+  --theme-border-radius: 8px;
+  --theme-tile-radius: 8px;
+  --theme-shadow: 0 8px 24px rgba(26, 43, 76, 0.12);
+  --theme-font: 'Georgia', 'Songti SC', 'Yu Mincho', serif;
+  --theme-card-backdrop: rgba(247, 243, 232, 0.95);
+  --theme-active-speaker-ring: #d64028;
+  --theme-controls-bg: #e6dcbe;
+  --theme-controls-btn-bg: #f7f3e8;
+  --theme-controls-btn-hover: #d8cbb0;
+  --theme-controls-btn-text: #1a2b4c;
+  --theme-avatar-bg: #1d4670;
+  --theme-avatar-text: #f0e8d5;
+}
+
+[data-theme='ukiyoe'] .meet-app-root {
+  background-color: #f0e8d5;
+}
+
+[data-theme='ukiyoe'] .join-card,
+[data-theme='ukiyoe'] .preview-tile-wrapper,
+[data-theme='ukiyoe'] .tile-wrapper {
+  border: 2px solid #8b7355 !important;
+  box-shadow: 0 8px 24px rgba(29, 70, 112, 0.14) !important;
+  background: #f7f3e8 !important;
+  border-radius: 8px !important;
+}
+
+[data-theme='ukiyoe'] .btn-join-primary {
+  background: #1d4670 !important;
+  color: #f0e8d5 !important;
+  border: 1px solid #133353 !important;
+  border-radius: 6px !important;
+  font-family: 'Georgia', serif;
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   8. VAPORWAVE SUNSET
+   Outrun neon magenta & cyan perspective grid, synthwave sunset
+   -------------------------------------------------------------------------- */
+[data-theme='vaporwave'] {
+  --theme-bg-main: #12072b;
+  --theme-bg-surface: #1e0d3d;
+  --theme-bg-surface-elevated: #2c1256;
+  --theme-text-primary: #f0e6ff;
+  --theme-text-secondary: #00f0ff;
+  --theme-text-accent: #ff2a85;
+  --theme-accent-primary: #ff2a85;
+  --theme-accent-hover: #ff529f;
+  --theme-accent-danger: #ff0055;
+  --theme-border: #ff2a85;
+  --theme-border-radius: 12px;
+  --theme-tile-radius: 12px;
+  --theme-shadow: 0 0 25px rgba(255, 42, 133, 0.35);
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: rgba(30, 13, 61, 0.9);
+  --theme-active-speaker-ring: #00f0ff;
+  --theme-controls-bg: #1e0d3d;
+  --theme-controls-btn-bg: #2c1256;
+  --theme-controls-btn-hover: #ff2a85;
+  --theme-controls-btn-text: #00f0ff;
+  --theme-avatar-bg: #ff2a85;
+  --theme-avatar-text: #ffffff;
+}
+
+[data-theme='vaporwave'] .meet-app-root {
+  background-color: #12072b;
+}
+
+[data-theme='vaporwave'] .join-card,
+[data-theme='vaporwave'] .preview-tile-wrapper,
+[data-theme='vaporwave'] .tile-wrapper {
+  border: 1px solid rgba(0, 240, 255, 0.6) !important;
+  box-shadow: 0 0 22px rgba(255, 42, 133, 0.4), inset 0 0 15px rgba(0, 240, 255, 0.15) !important;
+}
+
+[data-theme='vaporwave'] .btn-join-primary {
+  background: linear-gradient(135deg, #ff2a85, #8000ff) !important;
+  color: #ffffff !important;
+  border: 1px solid #00f0ff !important;
+  box-shadow: 0 0 18px rgba(255, 42, 133, 0.6) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   9. RETRO-FUTURISM
+   Vintage Braun CRT monitor bezels, graphite casing & phosphor glows
+   -------------------------------------------------------------------------- */
+[data-theme='retrofuturism'] {
+  --theme-bg-main: #181b20;
+  --theme-bg-surface: #242930;
+  --theme-bg-surface-elevated: #313842;
+  --theme-text-primary: #e6edf3;
+  --theme-text-secondary: #ffaa00;
+  --theme-text-accent: #39ff14;
+  --theme-accent-primary: #ffaa00;
+  --theme-accent-hover: #e69900;
+  --theme-accent-danger: #ff3344;
+  --theme-border: #444d59;
+  --theme-border-radius: 16px;
+  --theme-tile-radius: 20px;
+  --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --theme-font: 'JetBrains Mono', 'Courier New', monospace;
+  --theme-card-backdrop: #242930;
+  --theme-active-speaker-ring: #ffaa00;
+  --theme-controls-bg: #1e232a;
+  --theme-controls-btn-bg: #2d343e;
+  --theme-controls-btn-hover: #3d4653;
+  --theme-controls-btn-text: #ffaa00;
+  --theme-avatar-bg: #2d343e;
+  --theme-avatar-text: #ffaa00;
+}
+
+[data-theme='retrofuturism'] .meet-app-root {
+  background-color: #181b20;
+  background-image: radial-gradient(#262c35 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+[data-theme='retrofuturism'] .tile-wrapper {
+  border: 4px solid #313842 !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.8), 0 8px 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. GAMER RGB
+   Cyberpunk battlestation, animated flowing RGB chroma borders & neon HUD
+   -------------------------------------------------------------------------- */
+[data-theme='gamerrgb'] {
+  --theme-bg-main: #07080b;
+  --theme-bg-surface: #0f1118;
+  --theme-bg-surface-elevated: #161924;
+  --theme-text-primary: #e6f1ff;
+  --theme-text-secondary: #00ff88;
+  --theme-text-accent: #00f0ff;
+  --theme-accent-primary: #00ff88;
+  --theme-accent-hover: #00cc6a;
+  --theme-accent-danger: #ff0055;
+  --theme-border: #242b3d;
+  --theme-border-radius: 12px;
+  --theme-tile-radius: 12px;
+  --theme-shadow: 0 0 25px rgba(0, 255, 136, 0.2);
+  --theme-font: 'Inter', system-ui, sans-serif;
+  --theme-card-backdrop: rgba(15, 17, 24, 0.9);
+  --theme-active-speaker-ring: #00ff88;
+  --theme-controls-bg: #0f1118;
+  --theme-controls-btn-bg: #161924;
+  --theme-controls-btn-hover: #222738;
+  --theme-controls-btn-text: #00ff88;
+  --theme-avatar-bg: #161924;
+  --theme-avatar-text: #00ff88;
+}
+
+@keyframes rgbBorderFlow {
+  0% { border-color: #ff0055; }
+  33% { border-color: #00f0ff; }
+  66% { border-color: #00ff88; }
+  100% { border-color: #ff0055; }
+}
+
+[data-theme='gamerrgb'] .join-card,
+[data-theme='gamerrgb'] .preview-tile-wrapper,
+[data-theme='gamerrgb'] .controls-bar {
+  border: 2px solid #00ff88 !important;
+  animation: rgbBorderFlow 5s linear infinite;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3) !important;
+}
+
+[data-theme='gamerrgb'] .btn-join-primary {
+  background: linear-gradient(90deg, #00ff88, #00f0ff) !important;
+  color: #07080b !important;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border: none !important;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.5) !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. BRUTALIST CONCRETE
+   Raw architectural drafting table, monospaced stamps & stark lines
+   -------------------------------------------------------------------------- */
+[data-theme='brutalist'] {
+  --theme-bg-main: #cbcfd4;
+  --theme-bg-surface: #e2e4e7;
+  --theme-bg-surface-elevated: #d1d5db;
+  --theme-text-primary: #111827;
+  --theme-text-secondary: #4b5563;
+  --theme-text-accent: #000000;
+  --theme-accent-primary: #111827;
+  --theme-accent-hover: #000000;
+  --theme-accent-danger: #b91c1c;
+  --theme-border: #111827;
+  --theme-border-radius: 0px;
+  --theme-tile-radius: 0px;
+  --theme-shadow: 4px 4px 0px #111827;
+  --theme-font: 'Courier New', 'SF Mono', monospace;
+  --theme-card-backdrop: #e2e4e7;
+  --theme-active-speaker-ring: #111827;
+  --theme-controls-bg: #d1d5db;
+  --theme-controls-btn-bg: #e2e4e7;
+  --theme-controls-btn-hover: #cbcfd4;
+  --theme-controls-btn-text: #111827;
+  --theme-avatar-bg: #111827;
+  --theme-avatar-text: #ffffff;
+}
+
+[data-theme='brutalist'] .meet-app-root {
+  background-color: #cbcfd4;
+  background-image: 
+    linear-gradient(#b8bcc2 1px, transparent 1px),
+    linear-gradient(90deg, #b8bcc2 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+[data-theme='brutalist'] .join-card,
+[data-theme='brutalist'] .preview-tile-wrapper,
+[data-theme='brutalist'] .tile-wrapper,
+[data-theme='brutalist'] .controls-bar {
+  border: 2px solid #111827 !important;
+  border-radius: 0px !important;
+  box-shadow: 4px 4px 0px #111827 !important;
+}
+
+[data-theme='brutalist'] .btn-join-primary {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border: 2px solid #111827 !important;
+  border-radius: 0px !important;
+  font-family: monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   GLOBAL APP MAPPINGS TO THEME VARIABLES
+   ========================================================================== */
+.meet-app-root {
+  background-color: var(--theme-bg-main);
+  color: var(--theme-text-primary);
+  font-family: var(--theme-font);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  position: relative;
+}
+
+.lobby-header .brand-name {
+  color: var(--theme-text-primary);
+}
+
+.input-group label,
+.form-group label {
+  color: var(--theme-text-secondary);
+}
+
+.input-group input,
+.form-group input {
+  background: var(--theme-bg-surface-elevated);
+  color: var(--theme-text-primary);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-border-radius);
+  transition: all 0.2s ease;
+}
+
+.controls-bar {
+  background: var(--theme-controls-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--theme-border-radius);
+  box-shadow: var(--theme-shadow);
+  transition: all 0.25s ease;
+}
+
+.control-btn {
+  background: var(--theme-controls-btn-bg);
+  color: var(--theme-controls-btn-text);
+  border: 1px solid var(--theme-border);
+  transition: all 0.2s ease;
+}
+.control-btn:hover {
+  background: var(--theme-controls-btn-hover);
+}
+
+.side-panel {
+  background: var(--theme-bg-surface);
+  border-left: 1px solid var(--theme-border);
+  color: var(--theme-text-primary);
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--theme-border);
+}
+
+.participant-row {
+  color: var(--theme-text-primary);
+}
+
+.avatar-small {
+  background: var(--theme-avatar-bg);
+  color: var(--theme-avatar-text);
+}
+
+.avatar-circle {
+  background: var(--theme-avatar-bg) !important;
+  color: var(--theme-avatar-text) !important;
+}
+
+.tile-wrapper {
+  border-radius: var(--theme-tile-radius);
+  border: 1px solid var(--theme-border);
+}
+
+.tile-wrapper.speaking {
+  outline: 3px solid var(--theme-active-speaker-ring);
+}

@@ -143,14 +143,14 @@
   .controls-bar {
     width: 100%;
     height: var(--bottom-bar-height);
-    background-color: var(--meet-bg);
+    background-color: var(--theme-controls-bg, var(--meet-bg));
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 24px;
     box-sizing: border-box;
     position: relative;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--theme-border, rgba(255, 255, 255, 0.06));
     flex-shrink: 0;
     z-index: 20;
   }
@@ -166,11 +166,11 @@
   .time-display {
     font-size: 14px;
     font-weight: 500;
-    color: var(--meet-text-primary);
+    color: var(--theme-text-primary, var(--meet-text-primary));
   }
 
   .divider {
-    color: var(--meet-text-muted);
+    color: var(--theme-text-secondary, var(--meet-text-muted));
   }
 
   .room-pill {
@@ -178,16 +178,17 @@
     align-items: center;
     gap: 6px;
     padding: 6px 12px;
-    background-color: var(--meet-surface);
+    background-color: var(--theme-bg-surface-elevated, var(--meet-surface));
+    border: 1px solid var(--theme-border, transparent);
     border-radius: var(--radius-full);
-    color: var(--meet-text-primary);
+    color: var(--theme-text-primary, var(--meet-text-primary));
     font-size: 13px;
     font-weight: 500;
     transition: background-color 0.2s ease;
   }
 
   .room-pill:hover {
-    background-color: var(--meet-surface-hover);
+    background-color: var(--theme-controls-btn-hover, var(--meet-surface-hover));
   }
 
   .copy-tooltip {
@@ -214,8 +215,9 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background-color: var(--meet-surface-tile);
-    color: var(--meet-text-primary);
+    background-color: var(--theme-controls-btn-bg, var(--meet-surface-tile));
+    color: var(--theme-controls-btn-text, var(--meet-text-primary));
+    border: 1px solid var(--theme-border, transparent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -225,36 +227,36 @@
   }
 
   .control-btn:hover {
-    background-color: var(--meet-surface-hover);
+    background-color: var(--theme-controls-btn-hover, var(--meet-surface-hover));
   }
 
   .control-btn.muted {
-    background-color: var(--meet-red);
+    background-color: var(--theme-accent-danger, var(--meet-red));
     color: #fff;
   }
 
   .control-btn.muted:hover {
-    background-color: var(--meet-red-hover);
+    filter: brightness(0.9);
   }
 
   .control-btn.active {
-    background-color: var(--meet-blue);
-    color: #202124;
+    background-color: var(--theme-accent-primary, var(--meet-blue));
+    color: #ffffff;
   }
 
   .control-btn.active:hover {
-    background-color: var(--meet-blue-hover);
+    filter: brightness(1.1);
   }
 
   .control-btn.end-call {
     width: 60px;
     border-radius: 28px;
-    background-color: var(--meet-red);
+    background-color: var(--theme-accent-danger, var(--meet-red));
     color: #fff;
   }
 
   .control-btn.end-call:hover {
-    background-color: var(--meet-red-hover);
+    filter: brightness(0.9);
   }
 
   .controls-right {

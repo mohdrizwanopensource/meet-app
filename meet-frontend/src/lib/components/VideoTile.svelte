@@ -2,6 +2,7 @@
   import type { LocalVideoTrack, RemoteVideoTrack } from 'livekit-client';
   import MicOff from '../../assets/icons/MicOff.svelte';
   import ScreenShare from '../../assets/icons/ScreenShare.svelte';
+  import { themeStore } from '../stores/theme.svelte';
 
   let {
     participantName,
@@ -62,7 +63,6 @@
     bind:this={videoElement}
     autoplay
     playsinline
-    webkit-playsinline
     muted={isLocal}
     class="video-feed"
     class:hidden={!isVideoEnabled || !videoTrack}
@@ -92,6 +92,24 @@
       </div>
     {/if}
   </div>
+
+  <!-- Thematic Overlays -->
+  {#if themeStore.currentTheme === 'biophilic'}
+    <div class="bio-leaf-corner bio-tl">
+      <svg viewBox="0 0 40 40" width="30" height="30">
+        <path d="M4,4 Q18,22 36,28 Q24,36 4,36 Z" fill="rgba(197, 160, 89, 0.3)" stroke="#c5a059" stroke-width="1.2" />
+      </svg>
+    </div>
+    <div class="bio-leaf-corner bio-br">
+      <svg viewBox="0 0 40 40" width="30" height="30">
+        <path d="M36,36 Q22,18 4,12 Q16,4 36,4 Z" fill="rgba(197, 160, 89, 0.25)" stroke="#c5a059" stroke-width="1.2" />
+      </svg>
+    </div>
+  {/if}
+
+  {#if themeStore.currentTheme === 'retrofuturism'}
+    <div class="crt-scanlines"></div>
+  {/if}
 </div>
 
 <style>
@@ -100,20 +118,20 @@
     width: 100%;
     height: 100%;
     min-height: 180px;
-    background-color: var(--meet-surface-tile);
-    border-radius: var(--radius-md);
+    background-color: var(--theme-bg-surface-elevated, var(--meet-surface-tile));
+    border-radius: var(--theme-tile-radius, var(--radius-md));
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--theme-shadow, var(--shadow-sm));
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
-    border: 2px solid transparent;
+    border: 2px solid var(--theme-border, transparent);
   }
 
   .tile-wrapper.speaking {
-    border-color: var(--meet-blue);
-    box-shadow: 0 0 0 2px var(--meet-blue), 0 0 16px rgba(138, 180, 248, 0.4);
+    border-color: var(--theme-active-speaker-ring, var(--meet-blue));
+    box-shadow: 0 0 0 2px var(--theme-active-speaker-ring, var(--meet-blue)), 0 0 16px rgba(138, 180, 248, 0.4);
   }
 
   .video-feed {
@@ -177,12 +195,13 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: rgba(32, 33, 36, 0.75);
+    background-color: var(--theme-card-backdrop, rgba(32, 33, 36, 0.75));
+    border: 1px solid var(--theme-border, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     padding: 5px 10px;
-    border-radius: var(--radius-sm);
-    color: var(--meet-text-primary);
+    border-radius: var(--theme-border-radius, var(--radius-sm));
+    color: var(--theme-text-primary);
     font-size: 12px;
     font-weight: 500;
     max-width: 80%;
@@ -210,6 +229,36 @@
     -webkit-backdrop-filter: blur(4px);
     border-radius: 50%;
     color: #fff;
+  }
+
+  .bio-leaf-corner {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 0.85;
+  }
+  .bio-tl {
+    top: 6px;
+    left: 6px;
+  }
+  .bio-br {
+    bottom: 6px;
+    right: 6px;
+  }
+
+  .crt-scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    border-radius: inherit;
   }
 
   @media (max-width: 600px) {

@@ -8,6 +8,23 @@
   import Video from './assets/icons/Video.svelte';
   import VideoOff from './assets/icons/VideoOff.svelte';
   import Users from './assets/icons/Users.svelte';
+  import ThemeToggle from './lib/components/ThemeToggle.svelte';
+  import ThemeDecorations from './lib/components/ThemeDecorations.svelte';
+  import { themeStore } from './lib/stores/theme.svelte';
+
+  // Dynamic card title / subtitle based on showcase screenshots
+  let cardTitle = $derived.by(() => {
+    if (themeStore.currentTheme === 'memphis') return 'Memphis Group 80s';
+    if (themeStore.currentTheme === 'biophilic') return 'Biophilic Green';
+    if (themeStore.currentTheme === 'digitalgarden') return 'Digital Garden';
+    if (themeStore.currentTheme === 'claymorphism') return 'Claymorphism';
+    return 'Ready to join?';
+  });
+
+  let cardSubtitle = $derived.by(() => {
+    if (themeStore.currentTheme === 'memphis') return 'A very playful and non-conformist feel';
+    return 'No one else is in the call yet (or join the conversation)';
+  });
 
   // Lobby Inputs
   let inputRoomName = $state('general');
@@ -53,9 +70,25 @@
 </script>
 
 <main class="meet-app-root">
+  <!-- Bespoke Graphical Decorations Layer -->
+  <ThemeDecorations />
+
   {#if meetingStore.status === 'connected'}
     <!-- ================= IN-MEETING VIEW ================= -->
     <div class="meeting-layout">
+      <!-- In-Call Top Floating Bar with Brand & Theme Switcher -->
+      <header class="in-call-top-bar">
+        <div class="in-call-brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="var(--theme-accent-primary, #00897b)">
+            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+          </svg>
+          <span class="brand-text">Google Meet</span>
+        </div>
+        <div class="in-call-actions">
+          <ThemeToggle />
+        </div>
+      </header>
+
       <!-- Main Content (Video Grid + Side Panel) -->
       <div class="meeting-main">
         <div class="video-grid-area">
@@ -124,13 +157,16 @@
   {:else}
     <!-- ================= LOBBY / PRE-JOIN VIEW ================= -->
     <div class="lobby-container fade-in">
-      <!-- Top Google Meet Branding Bar -->
+      <!-- Top Google Meet Branding Bar + Top-Right Theme Toggle -->
       <header class="lobby-header">
         <div class="brand">
-          <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" fill="#00897b">
+          <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" fill="var(--theme-accent-primary, #00897b)">
             <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
           </svg>
           <span class="brand-name">Google Meet</span>
+        </div>
+        <div class="lobby-header-actions">
+          <ThemeToggle />
         </div>
       </header>
 
@@ -143,7 +179,6 @@
               bind:this={previewVideoEl}
               autoplay
               playsinline
-              webkit-playsinline
               muted
               class="preview-video"
               class:hidden={!meetingStore.isPreviewVideoEnabled || !meetingStore.previewVideoTrack}
@@ -188,9 +223,9 @@
         </div>
 
         <!-- Right: Join Details Card -->
-        <div class="join-card">
-          <h1 class="join-title">Ready to join?</h1>
-          <p class="join-subtitle">No one else is in the call yet (or join the conversation)</p>
+        <div class="join-card lobby-card">
+          <h1 class="join-title">{cardTitle}</h1>
+          <p class="join-subtitle">{cardSubtitle}</p>
 
           {#if meetingStore.error}
             <div class="error-banner">
@@ -222,7 +257,7 @@
 
           <div class="join-actions">
             <button
-              class="join-btn"
+              class="join-btn btn-join-primary"
               onclick={handleJoin}
               disabled={meetingStore.status === 'connecting'}
             >
@@ -258,6 +293,43 @@
     flex-direction: column;
     position: relative;
     overflow: hidden;
+  }
+
+  .in-call-top-bar {
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .in-call-brand,
+  .in-call-actions {
+    pointer-events: auto;
+  }
+
+  .in-call-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--theme-card-backdrop, rgba(32, 33, 36, 0.85));
+    border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--theme-border-radius, 20px);
+    box-shadow: var(--theme-shadow, 0 4px 12px rgba(0, 0, 0, 0.3));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .in-call-brand .brand-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--theme-text-primary, #ffffff);
+    letter-spacing: -0.2px;
   }
 
   .meeting-main {
@@ -381,6 +453,7 @@
   .lobby-header {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     margin-bottom: 32px;
   }
 
@@ -494,11 +567,14 @@
   /* Join Card */
   .join-card {
     flex: 0.9;
-    max-width: 400px;
+    max-width: 420px;
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    padding: 32px;
+    border-radius: var(--theme-border-radius, 16px);
+    transition: all 0.25s ease;
   }
 
   .join-title {
