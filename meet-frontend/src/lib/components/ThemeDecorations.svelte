@@ -69,8 +69,7 @@
       <div class="m-cross m-cross-3">+</div>
     </div>
 
-  {:else}
-    {#if themeStore.currentTheme === 'biophilic'}
+  {:else if themeStore.currentTheme === 'biophilic'}
     <!-- BIOPHILIC GREEN: Luxurious gold monstera and palm leaf botanical corners -->
     <div class="biophilic-decor fade-in">
       <svg class="bio-leaf bio-leaf-tl" viewBox="0 0 200 200" width="220" height="220">
@@ -86,58 +85,99 @@
       </svg>
     </div>
 
-    {:else}
-      {#if themeStore.currentTheme === 'digitalgarden'}
-      <!-- DIGITAL GARDEN: Delicate botanical constellation and flower sketches watermark -->
-      <div class="digital-garden-decor fade-in">
-        <svg class="dg-flower-tl" viewBox="0 0 160 160" width="180" height="180">
-          <circle cx="80" cy="80" r="40" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.5" />
-          <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(74, 107, 81, 0.15)" stroke-width="1" stroke-dasharray="3 3" />
-          {#each [0, 45, 90, 135, 180, 225, 270, 315] as deg}
-            <line x1="80" y1="20" x2="80" y2="40" stroke="rgba(74, 107, 81, 0.25)" stroke-width="1.5" transform="rotate({deg} 80 80)" />
-          {/each}
-        </svg>
+  {:else if themeStore.currentTheme === 'digitalgarden'}
+    <!-- DIGITAL GARDEN: Delicate botanical constellation and flower sketches watermark -->
+    <div class="digital-garden-decor fade-in">
+      <svg class="dg-flower-tl" viewBox="0 0 160 160" width="180" height="180">
+        <circle cx="80" cy="80" r="40" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.5" />
+        <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(74, 107, 81, 0.15)" stroke-width="1" stroke-dasharray="3 3" />
+        {#each [0, 45, 90, 135, 180, 225, 270, 315] as deg}
+          <line x1="80" y1="20" x2="80" y2="40" stroke="rgba(74, 107, 81, 0.25)" stroke-width="1.5" transform="rotate({deg} 80 80)" />
+        {/each}
+      </svg>
 
-        <svg class="dg-flower-br" viewBox="0 0 180 180" width="200" height="200">
-          <circle cx="90" cy="90" r="50" fill="none" stroke="rgba(74, 107, 81, 0.2)" stroke-width="1.5" />
-          <path d="M90,30 Q110,60 90,90 Q70,60 90,30 Z" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.2" />
-          <path d="M90,30 Q110,60 90,90 Q70,60 90,30 Z" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.2" transform="rotate(60 90 90)" />
-          <path d="M90,30 Q110,60 90,90 Q70,60 90,30 Z" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.2" transform="rotate(120 90 90)" />
-        </svg>
+      <svg class="dg-flower-br" viewBox="0 0 180 180" width="200" height="200">
+        <circle cx="90" cy="90" r="50" fill="none" stroke="rgba(74, 107, 81, 0.2)" stroke-width="1.5" />
+        <path d="M90,30 Q110,60 90,90 Q70,60 90,30 Z" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.2" />
+        <path d="M90,30 Q110,60 90,90 Q70,60 90,30 Z" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.2" transform="rotate(60 90 90)" />
+        <path d="M90,30 Q110,60 90,90 Q70,60 90,30 Z" fill="none" stroke="rgba(74, 107, 81, 0.22)" stroke-width="1.2" transform="rotate(120 90 90)" />
+      </svg>
+    </div>
+
+  {:else if themeStore.currentTheme === 'vaporwave'}
+    <!-- VAPORWAVE: Synthwave radiant sun and horizon glow -->
+    <div class="vaporwave-decor fade-in">
+      <div class="vw-sun"></div>
+      <div class="vw-grid-floor"></div>
+    </div>
+
+  {:else if themeStore.currentTheme === 'bauhaus'}
+    <!-- BAUHAUS: Bold primary Mondrian blocks in corners -->
+    <div class="bauhaus-decor fade-in">
+      <div class="b-block b-red"></div>
+      <div class="b-block b-blue"></div>
+      <div class="b-block b-yellow"></div>
+    </div>
+
+  {:else if themeStore.currentTheme === 'ukiyoe'}
+    <!-- UKIYO-E: Japanese woodblock Great Wave silhouetted watermark and seal -->
+    <div class="ukiyoe-decor fade-in">
+      <svg class="u-wave" viewBox="0 0 800 240" preserveAspectRatio="none">
+        <path d="M0,180 C150,120 220,240 380,140 C480,80 540,160 660,110 C740,70 780,120 800,90 L800,240 L0,240 Z" fill="rgba(29, 70, 112, 0.12)" />
+        <path d="M0,200 C180,150 260,240 440,170 C540,120 620,190 720,150 C770,130 790,160 800,140 L800,240 L0,240 Z" fill="rgba(29, 70, 112, 0.08)" />
+      </svg>
+      <div class="hanko-seal">美</div>
+    </div>
+
+  {:else if themeStore.currentTheme === 'gamerrgb'}
+    <!-- GAMER RGB: Cybernetic battlestation HUD brackets, radar sweep & neon grid -->
+    <div class="gamer-decor fade-in">
+      <!-- Left HUD bracket -->
+      <svg class="g-bracket g-bracket-left" viewBox="0 0 120 400" width="100" height="340">
+        <path d="M90,10 L20,60 L20,280 L90,330" fill="none" stroke="#00ff88" stroke-width="2" opacity="0.6" />
+        <line x1="20" y1="120" x2="60" y2="120" stroke="#00f0ff" stroke-width="2" opacity="0.8" />
+        <line x1="20" y1="220" x2="50" y2="220" stroke="#00f0ff" stroke-width="2" opacity="0.8" />
+        <text x="30" y="110" fill="#00ff88" font-size="9" font-family="monospace" font-weight="700">SYS_01 // OK</text>
+        <text x="30" y="210" fill="#00f0ff" font-size="9" font-family="monospace" font-weight="700">AUDIO_LINK</text>
+      </svg>
+
+      <!-- Right Radar sweep -->
+      <svg class="g-radar g-radar-right" viewBox="0 0 200 200" width="180" height="180">
+        <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(0, 255, 136, 0.25)" stroke-width="1.5" />
+        <circle cx="100" cy="100" r="50" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1" stroke-dasharray="4 4" />
+        <circle cx="100" cy="100" r="20" fill="none" stroke="rgba(0, 255, 136, 0.4)" stroke-width="1.5" />
+        <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(0, 255, 136, 0.2)" stroke-width="1" />
+        <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(0, 255, 136, 0.2)" stroke-width="1" />
+        <line x1="100" y1="100" x2="170" y2="50" stroke="#00ff88" stroke-width="2" opacity="0.8" />
+        <text x="110" y="45" fill="#00ff88" font-size="9" font-family="monospace">TARGET_LOCK</text>
+      </svg>
+    </div>
+
+  {:else if themeStore.currentTheme === 'brutalist'}
+    <!-- BRUTALIST: Technical architectural margin rulers and engineering crosshairs -->
+    <div class="brutalist-decor fade-in">
+      <div class="b-ruler-left">
+        <span>000 — 050 — 100 — 150 — 200 — 250 — 300 — 350 — 400 — 450 — 500</span>
       </div>
+      <div class="b-ruler-right">
+        <span>ELEVATION_EAST [SCALE 1:20] ARCHITECTURAL CORE GRID #0921</span>
+      </div>
+      <div class="b-crosshair ch-tl">✛</div>
+      <div class="b-crosshair ch-tr">✛</div>
+      <div class="b-crosshair ch-bl">✛</div>
+      <div class="b-crosshair ch-br">✛</div>
+    </div>
 
-      {:else}
-        {#if themeStore.currentTheme === 'vaporwave'}
-        <!-- VAPORWAVE: Synthwave radiant sun and horizon glow -->
-        <div class="vaporwave-decor fade-in">
-          <div class="vw-sun"></div>
-          <div class="vw-grid-floor"></div>
-        </div>
-
-        {:else}
-          {#if themeStore.currentTheme === 'bauhaus'}
-          <!-- BAUHAUS: Bold primary Mondrian blocks in corners -->
-          <div class="bauhaus-decor fade-in">
-            <div class="b-block b-red"></div>
-            <div class="b-block b-blue"></div>
-            <div class="b-block b-yellow"></div>
-          </div>
-
-          {:else}
-            {#if themeStore.currentTheme === 'ukiyoe'}
-            <!-- UKIYO-E: Japanese woodblock Great Wave silhouetted watermark and seal -->
-            <div class="ukiyoe-decor fade-in">
-              <svg class="u-wave" viewBox="0 0 800 240" preserveAspectRatio="none">
-                <path d="M0,180 C150,120 220,240 380,140 C480,80 540,160 660,110 C740,70 780,120 800,90 L800,240 L0,240 Z" fill="rgba(29, 70, 112, 0.12)" />
-                <path d="M0,200 C180,150 260,240 440,170 C540,120 620,190 720,150 C770,130 790,160 800,140 L800,240 L0,240 Z" fill="rgba(29, 70, 112, 0.08)" />
-              </svg>
-              <div class="hanko-seal">美</div>
-            </div>
-            {/if}
-          {/if}
-        {/if}
-      {/if}
-    {/if}
+  {:else if themeStore.currentTheme === 'claymorphism'}
+    <!-- CLAYMORPHISM: Floating soft 3D cloud bubbles on left and right -->
+    <div class="clay-decor fade-in">
+      <svg class="c-cloud-l" viewBox="0 0 160 90" width="150" height="85">
+        <path d="M30,70 C15,70 5,60 5,45 C5,30 20,20 35,20 C42,8 60,5 75,12 C88,4 110,8 118,20 C135,20 150,32 150,48 C150,65 135,70 120,70 Z" fill="#ffffff" filter="drop-shadow(0 14px 25px rgba(160, 185, 218, 0.45))" />
+      </svg>
+      <svg class="c-cloud-r" viewBox="0 0 180 100" width="160" height="90">
+        <path d="M35,80 C18,80 5,68 5,50 C5,34 22,22 40,22 C48,9 70,5 88,14 C102,5 125,9 135,22 C155,22 170,36 170,54 C170,72 152,80 135,80 Z" fill="#ffffff" filter="drop-shadow(0 14px 25px rgba(160, 185, 218, 0.45))" />
+      </svg>
+    </div>
   {/if}
 </div>
 
@@ -381,4 +421,84 @@
     transform: rotate(-4deg);
     opacity: 0.85;
   }
+
+  /* ================= Gamer Decorations ================= */
+  .gamer-decor {
+    position: absolute;
+    inset: 0;
+  }
+
+  .g-bracket {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .g-bracket-left {
+    left: 20px;
+  }
+
+  .g-radar-right {
+    position: absolute;
+    top: 40px;
+    right: 24px;
+  }
+
+  /* ================= Brutalist Decorations ================= */
+  .brutalist-decor {
+    position: absolute;
+    inset: 0;
+    font-family: monospace;
+    font-size: 10px;
+    color: #4b5563;
+  }
+
+  .b-ruler-left {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: rotate(-90deg) translateX(-50%);
+    transform-origin: left top;
+    letter-spacing: 2px;
+  }
+
+  .b-ruler-right {
+    position: absolute;
+    top: 50%;
+    right: -100px;
+    transform: rotate(90deg) translateX(-50%);
+    transform-origin: right top;
+    letter-spacing: 2px;
+  }
+
+  .b-crosshair {
+    position: absolute;
+    font-size: 24px;
+    color: #111827;
+    line-height: 1;
+  }
+  .ch-tl { top: 16px; left: 16px; }
+  .ch-tr { top: 16px; right: 16px; }
+  .ch-bl { bottom: 16px; left: 16px; }
+  .ch-br { bottom: 16px; right: 16px; }
+
+  /* ================= Claymorphism Decorations ================= */
+  .clay-decor {
+    position: absolute;
+    inset: 0;
+  }
+
+  .c-cloud-l {
+    position: absolute;
+    top: 20%;
+    left: 30px;
+    opacity: 0.85;
+  }
+
+  .c-cloud-r {
+    position: absolute;
+    bottom: 15%;
+    right: 40px;
+    opacity: 0.85;
+  }
 </style>
+

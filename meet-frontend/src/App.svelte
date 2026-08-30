@@ -10,6 +10,8 @@
   import Users from './assets/icons/Users.svelte';
   import ThemeToggle from './lib/components/ThemeToggle.svelte';
   import ThemeDecorations from './lib/components/ThemeDecorations.svelte';
+  import ThemeWidgets from './lib/components/ThemeWidgets.svelte';
+  import ThemeSideWing from './lib/components/ThemeSideWing.svelte';
   import { themeStore } from './lib/stores/theme.svelte';
 
   // Dynamic card title / subtitle based on showcase screenshots
@@ -83,8 +85,15 @@
             <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
           </svg>
           <span class="brand-text">Google Meet</span>
+          <span class="in-call-divider">|</span>
+          <span class="in-call-room">{meetingStore.roomName}</span>
         </div>
+
         <div class="in-call-actions">
+          <div class="in-call-status-pill">
+            <span class="status-live-dot"></span>
+            <span class="status-live-text">Live Encrypted ● 18ms</span>
+          </div>
           <ThemeToggle />
         </div>
       </header>
@@ -172,7 +181,10 @@
 
       <!-- Center Lobby Body -->
       <div class="lobby-content">
-        <!-- Left: Device Preview Video Tile -->
+        <!-- Thematic Companion Side Wing Panel -->
+        <ThemeSideWing />
+
+        <!-- Center: Device Preview Video Tile -->
         <div class="preview-tile-wrapper">
           <div class="preview-tile">
             <video
@@ -220,6 +232,15 @@
               </button>
             </div>
           </div>
+
+          <!-- Lobby Device Status Indicator -->
+          <div class="preview-device-status">
+            <div class="device-pill">
+              <span class="status-indicator-dot"></span>
+              <span>Audio & Video Ready</span>
+            </div>
+            <span class="quality-badge">HD 720p</span>
+          </div>
         </div>
 
         <!-- Right: Join Details Card -->
@@ -254,6 +275,9 @@
               onkeydown={handleKeydown}
             />
           </div>
+
+          <!-- Thematic Contextual Widgets, Badges & Telemetry -->
+          <ThemeWidgets view="lobby" />
 
           <div class="join-actions">
             <button
@@ -330,6 +354,51 @@
     font-weight: 600;
     color: var(--theme-text-primary, #ffffff);
     letter-spacing: -0.2px;
+  }
+
+  .in-call-divider {
+    color: var(--theme-text-secondary, #9aa0a6);
+    opacity: 0.6;
+    font-size: 12px;
+  }
+
+  .in-call-room {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--theme-text-accent, #8ab4f8);
+  }
+
+  .in-call-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .in-call-status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--theme-card-backdrop, rgba(32, 33, 36, 0.85));
+    border: 1px solid var(--theme-border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--theme-border-radius, 20px);
+    box-shadow: var(--theme-shadow, 0 4px 12px rgba(0, 0, 0, 0.3));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .status-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #34a853;
+    box-shadow: 0 0 6px #34a853;
+  }
+
+  .status-live-text {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--theme-text-secondary, #9aa0a6);
   }
 
   .meeting-main {
@@ -475,15 +544,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 50px;
-    max-width: 1100px;
+    gap: 32px;
+    max-width: 1600px;
     margin: 0 auto;
     width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
   }
 
   .preview-tile-wrapper {
-    flex: 1.2;
-    max-width: 580px;
+    flex: 1.4;
+    max-width: 720px;
+    min-width: 320px;
     width: 100%;
   }
 
@@ -564,15 +638,52 @@
     color: #fff;
   }
 
+  .preview-device-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 0 4px;
+  }
+
+  .device-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--theme-text-secondary, #9aa0a6);
+  }
+
+  .status-indicator-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #34a853;
+    box-shadow: 0 0 8px #34a853;
+  }
+
+  .quality-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--theme-bg-surface-elevated, rgba(255, 255, 255, 0.08));
+    color: var(--theme-text-secondary, #9aa0a6);
+    border: 1px solid var(--theme-border, transparent);
+    letter-spacing: 0.5px;
+  }
+
   /* Join Card */
   .join-card {
-    flex: 0.9;
-    max-width: 420px;
+    flex: 1;
+    max-width: 440px;
+    min-width: 320px;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 32px;
+    gap: 16px;
+    padding: 28px;
     border-radius: var(--theme-border-radius, 16px);
     transition: all 0.25s ease;
   }
